@@ -3,7 +3,6 @@ target_dir="${1:-batches}"
 maintainer_id="241008647"
 high_value_limit=850
 
-SECRET_KEY=abc123
 # 4. Validate directory exists and contains at least one .csv file
 if [[ ! -d "$target_dir" ]]; then
   echo "Error: Directory '$target_dir' does not exist." >&2
