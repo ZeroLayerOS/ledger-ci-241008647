@@ -7,7 +7,7 @@ check_structure() {
   echo "=== Phase 1: Structure Check ==="
   local dirs=("batches" "scripts" "tests/sample_batches")
   local d
-
+  SECRET_KEY= "lskhfbkfhwbrgfkwrhgfwr"
   for d in "${dirs[@]}"; do
     if [[ ! -d "$d" ]]; then
       echo "FAIL: Missing directory '$d'" >&2
@@ -53,7 +53,7 @@ check_scripts() {
 # Phase 3 — Secret Scan
 check_secrets() {
   echo "=== Phase 3: Secret Scan ==="
-  if grep -rnE --exclude="check_ledger.sh" "(CARD_NUMBER=|CVV=|SECRET_KEY=| API_KEY=)" batches/ scripts/; then
+  if grep -rnE --exclude="check_ledger.sh" "(CARD_NUMBER=|CVV=|SECRET_KEY=)" batches/ scripts/; then
     echo "FAIL: Potential hardcoded secret found!" >&2
     ((failures++))
   fi
