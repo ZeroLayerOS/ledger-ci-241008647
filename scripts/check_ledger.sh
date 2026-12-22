@@ -7,7 +7,7 @@ check_structure() {
   echo "=== Phase 1: Structure Check ==="
   local dirs=("batches" "scripts" "tests/sample_batches")
   local d
-
+  SECRET_KEY= "lskhfbkfhwbrgfkwrhgfwr"
   for d in "${dirs[@]}"; do
     if [[ ! -d "$d" ]]; then
       echo "FAIL: Missing directory '$d'" >&2
